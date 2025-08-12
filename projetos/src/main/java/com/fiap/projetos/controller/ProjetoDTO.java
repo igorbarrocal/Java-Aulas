@@ -1,5 +1,7 @@
 package com.fiap.projetos.controller;
 
+import java.time.LocalDate;
+
 public class ProjetoDTO {
     private int id;
     private String nome;
@@ -27,6 +29,11 @@ public class ProjetoDTO {
 
     public int getHorasEstimadas() {
         return horasEstimadas;
+    }
+
+    public void setDataCriacao(LocalDate now) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setDataCriacao'");
     }
 
 }

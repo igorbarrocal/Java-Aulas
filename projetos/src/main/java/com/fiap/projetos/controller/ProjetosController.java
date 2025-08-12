@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.fiap.projetos.Componente;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -42,7 +43,7 @@ public class ProjetosController {
 
     @PostMapping
     public ResponseEntity<ProjetoDTO> criar(@RequestBody ProjetoDTO projeto) {
-
+        projeto.setDataCriacao(LocalDate.now());
         projetos.put(projeto.getId(), projeto);
         return new ResponseEntity<ProjetoDTO>(projeto, HttpStatus.CREATED);
     }
