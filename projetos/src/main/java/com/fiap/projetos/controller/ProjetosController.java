@@ -1,11 +1,8 @@
 package com.fiap.projetos.controller;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,6 +10,12 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.service.annotation.DeleteExchange;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/projetos")
@@ -20,41 +23,44 @@ public class ProjetosController {
 
     private static Map<Integer, Projeto> projetos = new HashMap<>();
 
-    // Listar todos os projetos
+    public ProjetosController() {
+        projetos.put(1, new Projeto(1, "TESTE 1", "XXXX", 900));
+        projetos.put(2, new Projeto(2, "TESTE 2", "XXXX", 800));
+    }
+
     @GetMapping
-    public Collection<Projeto> listar() {
-        return projetos.values();
+    public Map<Integer, Projeto> listar() {
+        return projetos;
     }
 
-    // Buscar projeto por ID
     @GetMapping("/{id}")
-    public ResponseEntity<Projeto> byId(@PathVariable Integer id) {
-        Projeto projeto = projetos.get(id);
-        if (projeto == null) {
-            return ResponseEntity.notFound().build();
-        }
-        return ResponseEntity.ok(projeto);
+    public Projeto byId(@PathVariable Integer id) {
+        return projetos.get(id);
     }
 
-    // Criar novo projeto
     @PostMapping
     public ResponseEntity<Projeto> criar(@RequestBody Projeto projeto) {
-        projetos.put(projeto.id(), projeto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(projeto);
+        projetos.put(projeto.id, projeto);
+        return new ResponseEntity<Projeto>(projeto, HttpStatus.CREATED);
     }
 
-    // Alterar projeto existente
     @PutMapping("/{id}")
     public ResponseEntity<Projeto> alterar(@PathVariable Integer id, @RequestBody Projeto projeto) {
-        if (!projetos.containsKey(id)) {
-            return ResponseEntity.notFound().build();
+        if (projetos.get(id) != null) {
+            projetos.put(id, projeto);
+            return new ResponseEntity<Projeto>(projeto, HttpStatus.OK);
         }
-        // Mantém o mesmo ID e atualiza os demais dados
-        Projeto atualizado = new Projeto(id, projeto.nome(), projeto.responsavel(), projeto.horasEstimadas());
-        projetos.put(id, atualizado);
-        return ResponseEntity.ok(atualizado);
+        return new ResponseEntity<Projeto>(projeto, HttpStatus.NOT_FOUND);
     }
 
-    // Definição do record Projeto
-    record Projeto(int id, String nome, String responsavel, int horasEstimadas) {}
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable Integer id) {
+        if (projetos.get(id) != null) {
+           projetos.remove(id);
+           return new ResponseEntity<>(HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    record Projeto(int id, String nome, String responsavel, int horasEstimadas){}
 }
