@@ -1,13 +1,13 @@
-package com.fiap.projetos;
+package br.com.fiap.ja.ecommerce;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ProjetosApplication {
+public class EcommerceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ProjetosApplication.class, args);
+		SpringApplication.run(EcommerceApplication.class, args);
 	}
 
 }

@@ -1,10 +1,10 @@
-package com.fiap.projetos;
+package br.com.fiap.ja.ecommerce;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ProjetosApplicationTests {
+class EcommerceApplicationTests {
 
 	@Test
 	void contextLoads() {
